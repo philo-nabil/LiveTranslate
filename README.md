@@ -72,7 +72,8 @@ The `data`, `outputs` and `results` folders are created by the notebook when it 
      out loud. Clips that are already recorded are skipped, so you can run the
      notebook again without recording everything again.
    - The one-minute live demo cell records for 60 seconds. Read the paragraph
-     shown above the cell while it records.
+     shown above the cell while it records. To record it again, delete
+     `results/live_demo_results.csv`.
    - The GUI cell shows Start/Stop buttons. Use it to try live translation.
 
 ## What is the reference text?
@@ -88,9 +89,9 @@ the Whisper transcript with the reference English sentence.
 The notebook writes the results to `results/` after you record the clips and
 run it:
 
-- `results/clip_results.csv`: WER, translation and delay for each test clip
+- `results/clip_results.csv`: WER, translation, chrF and delay for each test clip
 - `results/summary.csv`: average WER and average delay
-- `results/live_results.csv`: chunk-by-chunk results of the one-minute demo
+- `results/live_demo_results.csv`: chunk-by-chunk results and delays of the one-minute demo
 - `results/language_detection.csv`: bonus language detection results
 
 ## Notes
