@@ -16,7 +16,7 @@ Hugging Face, with no training and no paid API:
 Pipeline:
 
 ```
-Microphone -> mono 16 kHz -> 4 s chunks -> Whisper -> English text
+Microphone -> mono 16 kHz -> 3-5 s chunks (cut at pauses) -> Whisper -> English text
            -> MarianMT -> Arabic text -> MMS-TTS -> Arabic audio -> headphones
 ```
 
@@ -71,9 +71,10 @@ The `data`, `outputs` and `results` folders are created by the notebook when it 
    - The recording cell asks each speaker to press Enter and read a sentence
      out loud. Clips that are already recorded are skipped, so you can run the
      notebook again without recording everything again.
-   - The one-minute live demo cell records for 60 seconds. Read the paragraph
+   - The one-minute live demo cell records for 65 seconds. Read the paragraph
      shown above the cell while it records. To record it again, delete
-     `results/live_demo_results.csv`.
+     `results/live_demo.csv`. If you have a `results/live_demo_results.csv`
+     from an older version, you can delete it.
    - The GUI cell shows Start/Stop buttons. Use it to try live translation.
 
 ## What is the reference text?
@@ -91,10 +92,12 @@ run it:
 
 - `results/clip_results.csv`: WER, translation, chrF and delay for each test clip
 - `results/summary.csv`: average WER and average delay
-- `results/live_demo_results.csv`: chunk-by-chunk results and delays of the one-minute demo
+- `results/live_demo.csv`: chunk-by-chunk results and delays of the one-minute demo
 - `results/language_detection.csv`: bonus language detection results
 
 ## Notes
 
+- The bilingual human rating of translation and speech quality was not done.
+  The notebook gives an automatic chrF score for the translation instead.
 - `facebook/mms-tts-ara` is licensed CC-BY-NC 4.0 (non-commercial use only),
   which is fine for a course project.
