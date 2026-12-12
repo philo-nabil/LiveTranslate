@@ -74,8 +74,7 @@ The `data`, `outputs` and `results` folders are created by the notebook when it 
      notebook again without recording everything again.
    - The one-minute live demo cell records for 65 seconds. Read the paragraph
      shown above the cell while it records. To record it again, delete
-     `results/live_demo.csv`. If you have a `results/live_demo_results.csv`
-     from an older version, you can delete it.
+     `results/live_demo.csv`.
    - The GUI cell shows Start/Stop buttons. Use it to try live translation.
 
 ## What is the reference text?
@@ -92,8 +91,9 @@ The notebook writes the results to `results/` after you record the clips and
 run it:
 
 - `results/clip_results.csv`: WER, translation, chrF and delay for each test clip
-- `results/summary.csv`: average WER and average delay
-- `results/live_demo.csv`: chunk-by-chunk results and delays of the one-minute demo
+- `results/summary.csv`: average WER, chrF and delays of the test clips
+- `results/live_demo.csv`: chunk-by-chunk results of the one-minute demo, with the live
+  delay from the end of each chunk until Arabic playback starts
 - `results/language_detection.csv`: bonus language detection results
 
 ## Notes
