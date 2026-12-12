@@ -72,8 +72,8 @@ The `data`, `outputs` and `results` folders are created by the notebook when it 
    - The recording cell asks each speaker to press Enter and read a sentence
      out loud. Clips that are already recorded are skipped, so you can run the
      notebook again without recording everything again.
-   - The one-minute live demo cell records for 65 seconds. Read the paragraph
-     shown above the cell while it records. To record it again, delete
+   - The one-minute live demo cell asks you to press Enter, then records for
+     65 seconds. Read the paragraph shown above the cell while it records. To record it again, delete
      `results/live_demo.csv`.
    - The GUI cell shows Start/Stop buttons. Use it to try live translation.
 
