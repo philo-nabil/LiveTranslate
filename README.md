@@ -11,7 +11,8 @@ Hugging Face, with no training and no paid API:
 | Speech recognition (English) | `openai/whisper-base.en` |
 | Translation (English to Arabic) | `Helsinki-NLP/opus-mt-en-ar` |
 | Arabic speech synthesis | `facebook/mms-tts-ara` |
-| Bonus: language detection (English, French, German) | `openai/whisper-base` |
+| Bonus: language detection and transcription (English, French, German) | `openai/whisper-base` |
+| Bonus: French / German to English translation | `Helsinki-NLP/opus-mt-fr-en`, `Helsinki-NLP/opus-mt-de-en` |
 
 Pipeline:
 
@@ -66,7 +67,7 @@ The `data`, `outputs` and `results` folders are created by the notebook when it 
 3. Wear headphones, so the Arabic audio does not go back into the microphone.
 
 4. Run the cells from top to bottom (Kernel > Restart & Run All also works).
-   - The first run downloads the four models (about 1 GB). Later runs use the
+   - The first run downloads the six models (about 1.6 GB). Later runs use the
      Hugging Face cache.
    - The recording cell asks each speaker to press Enter and read a sentence
      out loud. Clips that are already recorded are skipped, so you can run the
