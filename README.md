@@ -25,17 +25,16 @@ Microphone -> mono 16 kHz -> 3-5 s chunks (cut at pauses) -> Whisper -> English 
 
 | Name | ID | Responsibilities |
 |------|----|------------------|
-|      |    | Integration lead |
-|      |    | Audio capture and processing |
-|      |    | ASR and translation |
-|      |    | Arabic TTS and playback |
-|      |    | GUI |
-|      |    | Testing and evaluation |
+| Marwan |    | Setup, loading the models, ASR and English-to-Arabic translation, audio helpers, German recordings |
+| Ahmed |    | Integration lead: full pipeline, live translator and playback, English and French recordings, live demo |
+| Amer |    | Arabic TTS, multilingual ASR, GUI, bonus |
+| Philo |    | Learning objectives, testing and evaluation, discussion of the results |
 
 ## Folder structure
 
 ```
-LiveTranslate.ipynb     the whole project (run it from top to bottom)
+LiveTranslate_GPU.ipynb the final project, run on an NVIDIA GPU (run it from top to bottom)
+LiveTranslate_CPU.ipynb the earlier CPU-only version
 requirements.txt        Python packages
 data/references.csv     sentences to read + reference English text and Arabic translation
 data/clips/             recorded test clips (input WAV files, 16 kHz mono)
@@ -58,7 +57,17 @@ The `data`, `outputs` and `results` folders are created by the notebook when it 
    pip install -r requirements.txt
    ```
 
-2. Start Jupyter and open `LiveTranslate.ipynb`:
+   For the GPU notebook, install the CUDA build of PyTorch instead of the
+   default one. Pick the command for your CUDA version on
+   https://pytorch.org/get-started/locally/, for example:
+
+   ```
+   pip install torch --index-url https://download.pytorch.org/whl/cu128
+   ```
+
+   Without an NVIDIA GPU the GPU notebook still runs, on the CPU in fp32.
+
+2. Start Jupyter and open `LiveTranslate_GPU.ipynb`:
 
    ```
    jupyter notebook
@@ -92,13 +101,16 @@ run it:
 
 - `results/clip_results.csv`: WER, translation, chrF and delay for each test clip
 - `results/summary.csv`: average WER, chrF and delays of the test clips
+- `results/human_evaluation.csv`: 1-5 ratings of meaning and intelligibility of the Arabic output
 - `results/live_demo.csv`: chunk-by-chunk results of the one-minute demo, with the live
   delay from the end of each chunk until Arabic playback starts
 - `results/language_detection.csv`: bonus language detection results
+- `results/human_evaluation_bonus.csv`: 1-5 ratings of the French and German clips' Arabic output
 
 ## Notes
 
-- The bilingual human rating of translation and speech quality was not done.
-  The notebook gives an automatic chrF score for the translation instead.
+- The bilingual human rating is done in the notebook (sections 6.4 and 8.4):
+  a team member listens to each Arabic output and scores its meaning and
+  intelligibility from 1 to 5.
 - `facebook/mms-tts-ara` is licensed CC-BY-NC 4.0 (non-commercial use only),
   which is fine for a course project.
